@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>Relatório Urgente · Guerra suja digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: #0b0c0e;
+            color: #e5e5e5;
+            line-height: 1.6;
+            padding-top: 80px; /* espaço para o header fixo */
+        }
+
+        /* HEADER FIXO – apenas imagem radioatividade + título + botão texto */
+        .fixed-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #141518;
+            border-bottom: 3px solid #8b1e1e; /* vermelho escuro */
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+            z-index: 2000;
+            backdrop-filter: blur(4px);
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .radio-svg {
+            width: 42px;
+            height: 42px;
+            display: block;
+        }
+
+        .header-titulo {
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #f0d7d7;
+            border-left: 2px solid #8b1e1e;
+            padding-left: 0.9rem;
+        }
+
+        /* menu "hamburger" textual – sem ícones */
+        .menu-botao {
+            background: transparent;
+            border: 1.5px solid #8b1e1e;
+            color: #f0caca;
+            font-size: 1.2rem;
+            font-weight: 500;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: none; /* sem all caps */
+            letter-spacing: 0.5px;
+        }
+
+        .menu-botao:hover {
+            background-color: #8b1e1e;
+            color: #0b0c0e;
+            border-color: #b34444;
+        }
+
+        /* NAV oculto – aparece com classe .show */
+        .main-nav {
+            position: absolute;
+            top: 100%;
+            right: 1.5rem;
+            background-color: #1e1f24;
+            border: 1px solid #8b1e1e;
+            border-radius: 12px;
+            padding: 0.8rem 0;
+            min-width: 220px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+            display: none;
+            z-index: 1999;
+        }
+
+        .main-nav.show {
+            display: block;
+        }
+
+        .main-nav ul {
+            list-style: none;
+        }
+
+        .main-nav a {
+            display: block;
+            padding: 0.7rem 1.5rem;
+            color: #edd4d4;
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-left: 3px solid transparent;
+            transition: 0.15s;
+        }
+
+        .main-nav a:hover {
+            background-color: #2b2c33;
+            border-left-color: #b30b0b;
+            color: white;
+        }
+
+        /* CONTAINER PRINCIPAL */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1.8rem 1.5rem 3rem;
+        }
+
+        /* cabeçalho do relatório */
+        .intro-block {
+            margin-bottom: 2.5rem;
+            border-left: 6px solid #8b1e1e;
+            padding-left: 1.8rem;
+        }
+
+        .intro-block h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #f0e0e0;
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+            text-transform: none; /* sem all caps */
+        }
+
+        .intro-block p {
+            font-size: 1.3rem;
+            color: #bda7a7;
+            font-weight: 300;
+        }
+
+        .urgente-tag {
+            display: inline-block;
+            background-color: #8b1e1e;
+            color: #fae1e1;
+            font-weight: 600;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            border: 1px solid #b74949;
+        }
+
+        /* ACORDEÃO */
+        .accordion {
+            margin-top: 1.5rem;
+            border-top: 2px dashed #3f2a2a;
+        }
+
+        .accordion-item {
+            background-color: #15161c;
+            margin-bottom: 0.8rem;
+            border-radius: 16px;
+            border: 1px solid #332222;
+            overflow: hidden;
+            transition: border 0.2s;
+        }
+
+        .accordion-item:hover {
+            border-color: #8b3a3a;
+        }
+
+        .accordion-header {
+            width: 100%;
+            text-align: left;
+            background-color: #1d1e26;
+            border: none;
+            padding: 1.3rem 1.8rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #f5d7d7;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+            text-transform: none; /* sem all caps */
+            border-bottom: 2px solid transparent;
+        }
+
+        .accordion-header:hover {
+            background-color: #2a2530;
+            border-bottom-color: #8b1e1e;
+        }
+
+        .accordion-header::after {
+            content: "﹀"; /* seta indicadora */
+            font-size: 2rem;
+            color: #b56262;
+            transition: transform 0.3s;
+            line-height: 1;
+        }
+
+        .accordion-item.active .accordion-header::after {
+            transform: rotate(180deg);
+            content: "⌃"; /* seta para cima */
+            font-size: 2rem;
+        }
+
+        .accordion-content {
+            padding: 0 1.8rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.3s;
+            background-color: #0f1016;
+            border-top: 0 solid #3f2828;
+        }
+
+        .accordion-item.active .accordion-content {
+            padding: 1.8rem;
+            max-height: 800px; /* suficiente para conteúdo */
+            border-top-width: 2px;
+        }
+
+        .accordion-content p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+            color: #d9cbcb;
+        }
+
+        .accordion-content ul, .accordion-content ol {
+            margin-left: 1.8rem;
+            margin-bottom: 1.2rem;
+            color: #cfbaba;
+        }
+
+        .accordion-content li {
+            margin-bottom: 0.4rem;
+        }
+
+        .destaque-red {
+            color: #e67373;
+            font-weight: 500;
+            border-left: 3px solid #8b1e1e;
+            padding-left: 1rem;
+        }
+
+        .callout {
+            background-color: #231d1d;
+            border: 1px solid #a14242;
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            margin: 2.5rem 0 1.5rem;
+            box-shadow: 0 8px 0 #4a2323;
+        }
+
+        .callout h3 {
+            color: #f0b5b5;
+            font-size: 1.9rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            text-transform: none;
+        }
+
+        .btn-acao {
+            background-color: transparent;
+            border: 2px solid #8b1e1e;
+            color: #f5d0d0;
+            padding: 0.8rem 2rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 48px;
+            cursor: default;
+            margin-top: 1rem;
+            display: inline-block;
+            transition: 0.2s;
+            text-transform: none;
+        }
+
+        .btn-acao:hover {
+            background-color: #8b1e1e;
+            color: black;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            color: #7a6868;
+            border-top: 1px solid #2e2121;
+            padding-top: 2rem;
+            font-size: 0.95rem;
+        }
+
+        /* responsividade */
+        @media (max-width: 650px) {
+            .fixed-header {
+                padding: 0.6rem 1rem;
+            }
+            .header-titulo {
+                font-size: 1.0rem;
+                padding-left: 0.6rem;
+            }
+            .radio-svg {
+                width: 36px;
+                height: 36px;
+            }
+            .intro-block h1 {
+                font-size: 1.8rem;
+            }
+            .intro-block p {
+                font-size: 1.1rem;
+            }
+            .accordion-header {
+                font-size: 1.2rem;
+                padding: 1rem 1.2rem;
+            }
+        }
+
+        /* links internos suaves */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        /* símbolo de radioatividade personalizado (SVG inline) */
+        .radio-svg svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 4px #b33);
+        }
+    </style>
+</head>
+<body>
+
+<header class="fixed-header">
+    <div class="header-logo">
+        <!-- imagem de advertência de radioatividade (SVG inline, não é ícone de fonte) -->
+        <span class="radio-svg" aria-label="símbolo de radioatividade">
+            <svg viewBox="0 0 100 100" width="42" height="42">
+                <path d="M50,50 L90,50 A40,40 0 0,1 70,84.64 Z" fill="#b31a1a" opacity="0.95"/>
+                <path d="M50,50 L30,84.64 A40,40 0 0,1 10,50 Z" fill="#b31a1a" opacity="0.95"/>
+                <path d="M50,50 L30,15.36 A40,40 0 0,1 70,15.36 Z" fill="#b31a1a" opacity="0.95"/>
+                <circle cx="50" cy="50" r="12" fill="#0b0c0e" stroke="#a34040" stroke-width="2"/>
+            </svg>
+        </span>
+        <span class="header-titulo">guerra suja · alerta</span>
+    </div>
+    <button class="menu-botao" id="menuToggle" aria-label="menu de navegação">menu</button>
+    <nav class="main-nav" id="mainNav">
+        <ul>
+            <li><a href="#item1">🔻 o que é</a></li>
+            <li><a href="#item2">🇨🇱 chile · equador · bolívia</a></li>
+            <li><a href="#item3">🇬🇹 guatemala · honduras · colômbia</a></li>
+            <li><a href="#item4">🇧🇷 brasil espelho</a></li>
+            <li><a href="#item5">⚡ urgência</a></li>
+            <li><a href="#item6">📢 chamada à ação</a></li>
+            <li><a href="#item7">🛡️ recomendações</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    <div class="intro-block">
+        <span class="urgente-tag">📡 relatório urgente · maio 2025</span>
+        <h1>Guerra suja na internet e na mídia: o que as eleições na América Latina revelam — e o espelho brasileiro</h1>
+        <p>Desinformação orquestrada, bots, ataques coordenados. Chile, Equador, Bolívia, Guatemala, Honduras e Colômbia já foram alvos. O mesmo enredo avança no Brasil. Compreender é o primeiro passo para a ação.</p>
+    </div>
+
+    <!-- ACORDEÃO COM 7 ITENS (ids para navegação) -->
+    <div class="accordion">
+        <!-- item 1 -->
+        <div class="accordion-item" id="item1">
+            <button class="accordion-header">O que é a guerra suja digital?</button>
+            <div class="accordion-content">
+                <p>Não se trata apenas de "fake news". É uma estratégia coordenada que combina:</p>
+                <ul>
+                    <li><span class="destaque-red">Exércitos de bots</span> que amplificam ódio e desinformação.</li>
+                    <li><span class="destaque-red">Ataques a jornalistas e veículos</span> independentes.</li>
+                    <li><span class="destaque-red">Uso de perfis falsos</span> para simular apoio popular ou criar divisões.</li>
+                    <li><span class="destaque-red">Financiamento opaco</span> de campanhas de difamação contra candidatos progressistas.</li>
+                </ul>
+                <p>O objetivo é desestabilizar processos eleitorais, desacreditar instituições e manipular a opinião pública em larga escala.</p>
+            </div>
+        </div>
+
+        <!-- item 2: Chile, Equador, Bolívia -->
+        <div class="accordion-item" id="item2">
+            <button class="accordion-header">Chile · Equador · Bolívia: a ofensiva recente</button>
+            <div class="accordion-content">
+                <p><strong>Chile (plebiscito e eleições 2022-2023):</strong> campanhas maciças no TikTok e WhatsApp para distorcer propostas de novas constituições, uso de deepfakes de baixo custo.</p>
+                <p><strong>Equador (eleições 2023):</strong> ataques coordenados contra a candidatura de Luisa González, com robôs que simulavam contas equatorianas mas originadas no exterior. Mais de 30% dos tweets sobre o segundo turno eram automatizados.</p>
+                <p><strong>Bolívia (eleições regionais 2023):</strong> disseminação de pesquisas falsas e áudios manipulados atribuídos a movimentos sociais, gerando tensões pós-eleição.</p>
+                <p>Em comum: a impunidade dos responsáveis e a velocidade viral das mentiras.</p>
+            </div>
+        </div>
+
+        <!-- item 3: Guatemala, Honduras, Colômbia -->
+        <div class="accordion-item" id="item3">
+            <button class="accordion-header">Guatemala · Honduras · Colômbia: padrões de interferência</button>
+            <div class="accordion-content">
+                <p><strong>Guatemala (eleições 2023):</strong> no primeiro turno, uma enxurrada de desinformação tentou associar candidatos indígenas a grupos armados. Redes pagas impulsionaram hashtags de pânico moral.</p>
+                <p><strong>Honduras (eleições 2021 e pós-eleição):</strong> uso de cadernos eleitorais falsos e boatos sobre fraudes em zonas rurais. Mais de 40 perfis com comportamento inorgânico identificados pela OEA.</p>
+                <p><strong>Colômbia (eleições regionais 2023):</strong> candidatos a prefeituras relataram ataques maciços com memes difamatórios e robôs que inflavam crises de segurança. A desinformação atingiu picos durante a contagem de votos.</p>
+                <p>A tática se repete: criar confusão, deslegitimar o resultado e alimentar a abstenção.</p>
+            </div>
+        </div>
+
+        <!-- item 4: Brasil espelho -->
+        <div class="accordion-item" id="item4">
+            <button class="accordion-header">Brasil: o espelho que não podemos ignorar</button>
+            <div class="accordion-content">
+                <p>As mesmas redes que operaram naqueles países atuam no Brasil com dinheiro e estrutura. Especialistas apontam:</p>
+                <ul>
+                    <li>📌 Uso de servidores estrangeiros para disparos em massa no Telegram.</li>
+                    <li>📌 Financiamento de think tanks que produzem conteúdo para desacreditar urnas eletrônicas.</li>
+                    <li>📌 Ataques coordenados contra ministros do STF e jornalistas.</li>
+                    <li>📌 Invasão de grupos de família com desinformação direcionada.</li>
+                </ul>
+                <p><span class="destaque-red">As eleições municipais de 2024 e gerais de 2026 estão na mira.</span> Sem compreender o modus operandi, estaremos indefesos.</p>
+            </div>
+        </div>
+
+        <!-- item 5: urgência -->
+        <div class="accordion-item" id="item5">
+            <button class="accordion-header">Por que isso é urgente?</button>
+            <div class="accordion-content">
+                <p>⏳ A velocidade de propagação de mentiras supera a capacidade de fact-checking. Em 72h, uma mentira atinge milhões, enquanto a correção alcança uma fração.</p>
+                <p>⏳ As plataformas (X, TikTok, Instagram) reduziram equipes de moderação na América Latina.</p>
+                <p>⏳ Grupos extremistas aprendem com eleições passadas e refinam táticas (uso de IA generativa, microtargeting ilícito).</p>
+                <p>⏳ O Brasil já viveu episódios graves em 2022 e 2023; a memória curta é aliada dos golpistas.</p>
+            </div>
+        </div>
+
+        <!-- item 6: chamada à ação -->
+        <div class="accordion-item" id="item6">
+            <button class="accordion-header">Chamada à ação: não somos apenas espectadores</button>
+            <div class="accordion-content">
+                <div class="callout">
+                    <h3>📢 Agir agora é proteger o futuro</h3>
+                    <p style="font-size:1.2rem;">Não bastam indignação e compartilhamento de prints. Precisamos de engajamento consciente e organizado.</p>
+                </div>
+                <p><strong>#1 Eduque-se e eduque</strong> – entenda as táticas, converse com familiares, mostre como identificar perfis falsos.</p>
+                <p><strong>#2 Exija transparência</strong> – cobre das plataformas e do Congresso leis que obriguem identificação de impulsionamento político.</p>
+                <p><strong>#3 Apoie o jornalismo investigativo</strong> – são os fact-checkers e repórteres que expõem as tramas. Assine veículos independentes.</p>
+                <p><strong>#4 Ocupe as redes com informação de qualidade</strong> – compartilhe checagens, use hashtags propositivas, denuncie conteúdos suspeitos.</p>
+            </div>
+        </div>
+
+        <!-- item 7: recomendações ativismo digital -->
+        <div class="accordion-item" id="item7">
+            <button class="accordion-header">Recomendações práticas para ativismo digital</button>
+            <div class="accordion-content">
+                <ol style="list-style-type: decimal; font-weight:400;">
+                    <li><strong>Verifique antes de compartilhar:</strong> consulte agências de checagem (Lupa, Aos Fatos, Comprova).</li>
+                    <li><strong>Use ferramentas de análise:</strong> extensões como Fake News Debunker ou Bot Sentinel ajudam a suspeitar de perfis inorgânicos.</li>
+                    <li><strong>Fortaleça redes de confiança:</strong> crie ou participe de grupos de verificação colaborativa no WhatsApp e Telegram.</li>
+                    <li><strong>Denuncie:</strong> perfis falsos e conteúdos golpistas devem ser denunciados nas plataformas e no MPF (nos casos brasileiros).</li>
+                    <li><strong>Produza conteúdo positivo:</strong> antecipe narrativas verdadeiras sobre direitos, democracia e políticas públicas.</li>
+                    <li><strong>Proteja seus dados:</strong> use autenticação em dois fatores, desconfie de enquetes suspeitas que coletam informações.</li>
+                </ol>
+                <p class="destaque-red" style="margin-top:1.5rem;">O ativismo digital não é optativo: é linha de defesa da soberania.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DESTAQUE FINAL -->
+    <div style="margin: 3rem 0 1rem; text-align: center;">
+        <span class="btn-acao">#democraciaSemGuerraSuja</span>
+    </div>
+    <p style="text-align: center; font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Compreender, agir, resistir. O próximo ataque pode estar a um clique — e a defesa começa com a sua consciência.</p>
+
+    <footer>
+        <p>relatório independente · 2025 · dados abertos · cópia e compartilhamento livre</p>
+        <p style="margin-top: 0.5rem;">⚡ vinculado às observações da sociedade civil nos processos eleitorais da América Latina</p>
+    </footer>
+</main>
+
+<script>
+    (function() {
+        // ACORDEÃO
+        const accordionItems = document.querySelectorAll('.accordion-item');
+
+        function toggleAccordion(item) {
+            const isActive = item.classList.contains('active');
+            // opcional: fechar os outros? manter apenas um aberto? Vamos permitir múltiplos abertos (melhor usabilidade)
+            // mas pode opção de fechar ao clicar no mesmo
+            if (isActive) {
+                item.classList.remove('active');
+            } else {
+                item.classList.add('active');
+            }
+        }
+
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            header.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleAccordion(item);
+            });
+        });
+
+        // Por padrão, deixar o primeiro item aberto para dar contexto
+        if (accordionItems.length > 0) {
+            accordionItems[0].classList.add('active');
+        }
+
+        // MENU HAMBURGER (textual)
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('show');
+        });
+
+        // fechar menu ao clicar em link (suave)
+        const navLinks = mainNav.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                // fechar o menu
+                mainNav.classList.remove('show');
+                // o scroll suave já é feito pelo CSS scroll-behavior
+            });
+        });
+
+        // fechar menu se clicar fora (opcional, boa prática)
+        document.addEventListener('click', (event) => {
+            if (!menuToggle.contains(event.target) && !mainNav.contains(event.target)) {
+                mainNav.classList.remove('show');
+            }
+        });
+
+        // evitar que o clique no menu feche se for no nav
+        mainNav.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+
+        // ajuste para links internos com header fixo (scroll-padding já está no CSS)
+    })();
+</script>
+
+<!-- pequena garantia de que nenhum título está em ALL CAPS -->
+</body>
+</html>
